@@ -59,7 +59,7 @@ export default function Landing({ onEnter }: LandingProps) {
         isExiting ? 'scale-out' : 'scale-in'
         )}>
         <h1 className="font-headline text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-purple-300 to-indigo-400">
-          StudySphere
+          Revati
         </h1>
 
         <div className="relative">

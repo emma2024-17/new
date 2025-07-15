@@ -95,7 +95,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-background text-foreground p-4 sm:p-6 md:p-8 font-body">
       <header className="mb-8 p-4 bg-card rounded-xl shadow-md flex items-center justify-between gap-4 sticky top-4 z-20">
-        <h1 className="font-headline text-2xl md:text-3xl font-bold text-primary">StudySphere</h1>
+        <h1 className="font-headline text-2xl md:text-3xl font-bold text-primary">Revati</h1>
         <div className="relative flex-grow max-w-lg">
           <Input placeholder="Search or enter website name..." className="pl-10" />
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />

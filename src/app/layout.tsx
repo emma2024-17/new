@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'StudySphere',
+  title: 'Revati',
   description: 'Your all-in-one study dashboard.',
 };
 
