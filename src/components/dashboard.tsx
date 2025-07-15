@@ -14,19 +14,21 @@ import {
   Music,
   CalendarCog,
   BotMessageSquare,
-  Search
+  Search,
+  Link as LinkIcon,
 } from 'lucide-react'
 import FeatureCard from '@/components/feature-card'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import DashboardModalContent from '@/components/dashboard-modal-content'
 import { Input } from '@/components/ui/input'
 import { Button } from './ui/button'
+import type { EditableItem } from './editable-list'
 
 const features = [
-  { id: 'notes', title: 'Notes', icon: BookText, content: "Quick access to your subject notes...", children: <ul><li>Maths</li><li>Physics</li><li>Chemistry</li><li>CS</li><li>English</li></ul> },
-  { id: 'lectures', title: 'Lectures', icon: Youtube, content: "Links to helpful lecture channels.", children: <strong>Youtube Channels</strong> },
+  { id: 'notes', title: 'Notes', icon: BookText, content: "Quick access to your subject notes..." },
+  { id: 'lectures', title: 'Lectures', icon: Youtube, content: "Links to helpful lecture channels." },
   { id: 'websites', title: 'Websites', icon: Globe, content: "Useful websites for study and reference." },
-  { id: 'others', title: 'Others', icon: Users, content: "Connect and study with others.", children: <p>Discord: Study VC</p> },
+  { id: 'others', title: 'Others', icon: Users, content: "Connect and study with others." },
   { id: 'resources', title: 'Resources', icon: FileStack, content: "Extra tools and resources." },
   { id: 'pomodoro', title: 'Pomodoro Timer', icon: Timer, content: "Manage your study sessions." },
   { id: 'stats', title: 'Stats', icon: BarChart, content: "Track your study performance.", children: <p>Weekly Focus Chart (Placeholder)</p> },
@@ -43,16 +45,52 @@ export default function Dashboard() {
   
   const [timeLeft, setTimeLeft] = useState(25 * 60);
   const [isTimerRunning, setIsTimerRunning] = useState(false);
+  
   const [todoItems, setTodoItems] = useState([
     { id: 1, text: 'PYQ', completed: true },
     { id: 2, text: 'DPP 5', completed: false },
     { id: 3, text: 'Revise Organic', completed: false },
   ]);
 
+  const [notesItems, setNotesItems] = useState<EditableItem[]>([
+      { id: 1, text: 'Maths' },
+      { id: 2, text: 'Physics' },
+      { id: 3, text: 'Chemistry' },
+      { id: 4, text: 'CS' },
+      { id: 5, text: 'English' },
+  ]);
+  const [lecturesItems, setLecturesItems] = useState<EditableItem[]>([
+      { id: 1, text: 'PhysicsWallah', url: 'https://www.youtube.com/@PhysicsWallah' },
+      { id: 2, text: 'PhysicsGalaxy', url: 'https://www.youtube.com/@physicsgalaxyworld' },
+      { id: 3, text: 'Mathsmerizing', url: 'https://www.youtube.com/@Mathsmerizing' },
+  ]);
+  const [websitesItems, setWebsitesItems] = useState<EditableItem[]>([
+      { id: 1, text: 'Allen', url: 'https://www.allen.ac.in/' },
+      { id: 2, text: 'Desmos', url: 'https://www.desmos.com/calculator' },
+      { id: 3, text: 'Cambridge Dictionary', url: 'https://dictionary.cambridge.org/' },
+  ]);
+  const [othersItems, setOthersItems] = useState<EditableItem[]>([
+      { id: 1, text: 'Discord Study VC' },
+  ]);
+  const [musicItems, setMusicItems] = useState<EditableItem[]>([
+      { id: 1, text: 'Lofi Girl (YouTube)', url: 'https://www.youtube.com/watch?v=jfKfPfyJRdk' },
+      { id: 2, text: 'Spotify', url: 'https://open.spotify.com' },
+      { id: 3, text: 'YouTube Music', url: 'https://music.youtube.com/' },
+  ]);
+
+
   const handleCardClick = (id: string) => {
     setActiveTile(id)
     setModalOpen(true)
   }
+
+  const listItemsMap: { [key: string]: EditableItem[] } = {
+    notes: notesItems,
+    lectures: lecturesItems,
+    websites: websitesItems,
+    others: othersItems,
+    music: musicItems,
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground p-4 sm:p-6 md:p-8 font-body">
@@ -93,7 +131,17 @@ export default function Dashboard() {
                 ))}
               </ul>
             )}
-            {feature.id !== 'pomodoro' && feature.id !== 'todo' && (
+            {listItemsMap[feature.id] && (
+               <ul className="space-y-2 mt-2">
+                {listItemsMap[feature.id].slice(0, 3).map(item => (
+                  <li key={item.id} className="flex items-center gap-2 text-sm truncate">
+                    {item.url ? <LinkIcon className="w-4 h-4 text-primary shrink-0"/> : <feature.icon className="w-4 h-4 text-primary shrink-0"/>}
+                    <span className="truncate">{item.text}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+             {feature.id !== 'pomodoro' && feature.id !== 'todo' && !listItemsMap[feature.id] && (
               <div className="text-muted-foreground text-sm">{feature.content}</div>
             )}
           </FeatureCard>
@@ -109,6 +157,11 @@ export default function Dashboard() {
             tileId={activeTile}
             pomodoroState={{ timeLeft, setTimeLeft, isTimerRunning, setIsTimerRunning }}
             todoState={{ todoItems, setTodoItems }}
+            notesState={{ items: notesItems, setItems: setNotesItems }}
+            lecturesState={{ items: lecturesItems, setItems: setLecturesItems }}
+            websitesState={{ items: websitesItems, setItems: setWebsitesItems }}
+            othersState={{ items: othersItems, setItems: setOthersItems }}
+            musicState={{ items: musicItems, setItems: setMusicItems }}
            />
         </DialogContent>
       </Dialog>
