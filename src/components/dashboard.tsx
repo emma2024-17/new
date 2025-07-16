@@ -23,6 +23,7 @@ import DashboardModalContent from '@/components/dashboard-modal-content'
 import { Input } from '@/components/ui/input'
 import { Button } from './ui/button'
 import type { EditableItem } from './editable-list'
+import { ThemeToggle } from './theme-toggle'
 
 const features = [
   { id: 'notes', title: 'Notes', icon: BookText, content: "Quick access to your subject notes..." },
@@ -126,7 +127,10 @@ export default function Dashboard() {
           />
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
         </form>
-        <p className="hidden md:block font-headline text-lg">Let's Study!</p>
+        <div className="flex items-center gap-4">
+          <p className="hidden md:block font-headline text-lg">Let's Study!</p>
+          <ThemeToggle />
+        </div>
       </header>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
