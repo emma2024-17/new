@@ -60,7 +60,7 @@ export default function DashboardModalContent({
         return <EditableList items={musicState.items} setItems={musicState.setItems} />
     
     case 'pomodoro':
-      return <Pomodoro />
+      return <Pomodoro {...pomodoroState} />
 
     case 'todo':
       return <Todo {...todoState} />
